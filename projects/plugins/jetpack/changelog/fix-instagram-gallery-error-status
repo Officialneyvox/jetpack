@@ -1,0 +1,4 @@
+Significance: patch
+Type: fixed
+
+Instagram Gallery: Return the unavailable connection error with a REST-readable status so the endpoint responds with HTTP 403 instead of 500.

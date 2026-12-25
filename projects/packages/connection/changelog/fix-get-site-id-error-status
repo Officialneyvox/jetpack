@@ -1,0 +1,4 @@
+Significance: patch
+Type: fixed
+
+Connection: Return the unavailable site ID error with a REST-readable status so endpoints respond with HTTP 403 instead of 500 when the site is not connected.

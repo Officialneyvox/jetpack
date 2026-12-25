@@ -2391,4 +2391,20 @@ class ManagerTest extends TestCase {
 
 		$this->assertTrue( $manager->restore() );
 	}
+
+	/**
+	 * Test that `get_site_id` returns a WP_Error with a REST-readable status
+	 * when the site is not connected, so REST endpoints returning it as-is
+	 * respond with HTTP 403 instead of 500.
+	 */
+	public function test_get_site_id_error_has_rest_status() {
+		WorDBless_Options::init()->clear_options();
+
+		$result = Manager::get_site_id();
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'unavailable_site_id', $result->get_error_code() );
+		$this->assertSame( array( 'status' => 403 ), $result->get_error_data() );
+		$this->assertNull( Manager::get_site_id( true ) );
+	}
 }
